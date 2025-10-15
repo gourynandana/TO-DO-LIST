@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=qKdoTF_VEfgkOlNYL5EMdqJmE2BXVtNlL9PpMAYhHTQzr0wW_fQMHfjSApt95bWIDHekrMfG2QkF2b1SKc1lDF9-zm3e79yzXy3pHiTv2ndyapMni08ucNhddctNNDfLIXncfRhJHMOLCh_aViVfnn_XvAY0nvcbL6sEn1FFaKN3HI5YDivsY4od6JeMLmqqRpjsqJe-kbh4UQpSR05N1LnMb4eCGCJ_vXQVGbOd7KkWEr2HnSPI0KPjDwW80Bo3JPaMN8fFXudecQZnsX4n_QYxMcyc9RuOKY9w_vkbpuJSryGgYE7gvh9uFVt-2CW3Xs0JslBK9bpTC0RhofeVI7MbkCLJq3b4PUwNratRgnNIBB1OtrwjQ5jT_xL5s0x9UrKpeObogRfR6_yQttUjHg4wCviK82Y0yFM6A0XI221a4_s6TX-3swjuarQVyMIdrwzQI8M9YC8VOPXmUiBU52l4N9cwKiEIK5Rtz8dOoMt2FU4Ot8nj_KGr8ZQnWdXqxd7uYZrDnkPNT_ZM2lPz6rT4AP2eQ6mdP4CKwGuPGHY0OFHxsZr4Ho_igHF1RZ7-AH2eCheSwFhBBzE-z79xyo0dlltgEAO6Q24nJo49BjZO_RfXt-A4kJMAno8_Fb4TI0OG1VOvksn_wYQgiAiURESfpuBRfQ4Moj0iEbX-TiZt4DWfqiKt3bcESnd-5e_S4kbkNdA1NwE_xZRI3QPow3rfCBQ9sPjVNogdbF2rfL_HweSEHD4Vza7RY_Giy75Q7cUQg-5vHmDzcYwSFN5iAQMXLllm_N3VFx73nSw5QGscxsdjMbVDQnJ-ZRpfIpkhFnbgAtDQWSSIACK-f1pMg_e4CUzVEol0PSxhdit8aOI-CBrRJF-vzC72tn0jpnPQFCFJOdLFmBMew0jK9sGQNQAmIigB-jgMWO5PdVAAj0cte4iaaKt0XlqVP6qa4RY_yhqjFLHG7EKZrwQm-dsRGT325ljfAgfLVcIBWfOwCC63FLybagKhZnAB1P95LBZJu1Qh8toDDA3-Sa3nZonVmIrSCThg2Dpj5XNfbmZME55XowhrRtfpHEUsouoXFeV9xWPGPoE4NG16C1Lapzj6ZYke7pX6Ufo65ownEim6FtE0MGHcfLjJBrfxmoooeFPT8pa7Oak1uyH_Mo63z2c0m1vb3Cj7UE79Jodx3dq0Gtg-8tIk959kel3i_aIZuBoawiQx-IGltcdEDWzNMqVjMKIYigw6WdWa2V4kuyxlCPokdp3_hXK4rLyeuUx-o1R-oiqLBnN91YNHkgTGQBiK8m7I666qNfUH25M9R12NLHVy4m5MX9dAf2uE1bDWTvdSCe4ykICYZSRr1jD6EnZKUUZNClklt0xYnIkEzXixn4f47LMmyNuFID3HM5gZUFJcxHUCH4aZwSU1XapQgKTVvkWvc8w5wkKMJ_KkgChPm7KlUSPu0hiESwDfwaikcl10UaALlqDHMCvBeT0Ei2oHkvdLoqs5WkwhuZOK7JNvMmJi8YsoQZy2UxV0fJAL00Hu1ZtwpJVKaVdblBMnJQXZN6gamQtL1VtFmrExpVn0ENiMYNkv1UBKh_PVCjmP_bZs1CuQ1Mzw5DUFx9KKyTB6VPaa8mQej2I1aXtgLM-14_jwOK9AbCYmIiB__P0DzMIiQSjlmEeSGseBVBWB2KKB2A" nonce="0e967570bdb01e09044d16e697e62ea1" charset="UTF-8"></script></head>
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+
+        <form method="GET" class="filter-form">
+            <label for="filter_category">View Category:</label>
+            <select name="filter_category" onchange="this.form.submit()">
+                {% for cat in categories %}
+                    <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>{{ cat }}</option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <form method="POST" class="add-task-form">
+            <input 
+                type="text" 
+                name="task_description" 
+                placeholder="What needs to be done?" 
+                required
+            >
+            <select name="category_select" id="category-select" required onchange="toggleNewFolderInput()">
+                <option value="" disabled selected>Select Folder</option>
+                {% for cat in categories %}
+                    {% if cat != "All" %}
+                        <option value="{{ cat }}">{{ cat }}</option>
+                    {% endif %}
+                {% endfor %}
+                <option value="new_folder">Create New Folder...</option> </select>
+            
+            <input 
+                type="text" 
+                name="new_category_name" 
+                placeholder="Enter new folder name..." 
+                id="new-folder-input"
+                style="display:none;" 
+            >
+            
+            <button type="submit" class="add-btn">Add Task</button>
+        </form>
+
+        <ul class="task-list">
+            {% if tasks %}
+                {% for task in tasks %}
+                    <li class="task-item {% if task.done %}task-completed{% endif %}">
+                        
+                        <form action="{{ url_for('toggle_task', task_id=task.id, filter_category=selected_category) }}" method="POST" class="toggle-form">
+                            <input 
+                                type="checkbox" 
+                                name="done" 
+                                class="task-checkbox"
+                                onchange="this.form.submit()"
+                                {% if task.done %}checked{% endif %}
+                            >
+                        </form>
+                        
+                        <span class="task-category-tag">{{ task.category }}</span>
+                        <span class="task-description">{{ task.description }}</span>
+                        
+                        <form action="{{ url_for('delete_task', task_id=task.id, filter_category=selected_category) }}" method="POST" class="delete-form">
+                            <button type="submit" class="delete-btn">X</button>
+                        </form>
+                    </li>
+                {% endfor %}
+            {% else %}
+                <li class="no-tasks">No tasks in the '{{ selected_category }}' folder!</li>
+            {% endif %}
+        </ul>
+    </div>
+    
+    <script>
+        function toggleNewFolderInput() {
+            const select = document.getElementById('category-select');
+            const input = document.getElementById('new-folder-input');
+            const newOptionSelected = select.value === 'new_folder';
+            
+            if (newOptionSelected) {
+                input.style.display = 'block';
+                input.required = true;
+                select.removeAttribute('required'); 
+            } else {
+                input.style.display = 'none';
+                input.required = false;
+                select.setAttribute('required', 'required');
+            }
+        }
+    </script>
+</body>
+</html>
